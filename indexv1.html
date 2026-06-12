@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Calculadora 11h - Mobile</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #4338ca;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text-main: #1e293b;
+            --text-sub: #64748b;
+            --danger: #ef4444;
+            --success: #22c55e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.5;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .app-header {
+            text-align: center;
+            margin-bottom: 24px;
+            padding-top: 10px;
+        }
+
+        .app-header h1 {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .app-header p {
+            font-size: 14px;
+            color: var(--text-sub);
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        input[type="time"] {
+            width: 100%;
+            height: 60px;
+            padding: 0 20px;
+            font-size: 24px;
+            font-weight: 700;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            background: #f1f5f9;
+            color: var(--text-main);
+            font-family: inherit;
+            transition: border-color 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        input[type="time"]:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: #fff;
+        }
+
+        .btn {
+            width: 100%;
+            height: 56px;
+            border-radius: 16px;
+            border: none;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.1s, opacity 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            margin-bottom: 12px;
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: var(--text-main);
+        }
+
+        .result-box {
+            display: none;
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid #f1f5f9;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .result-label {
+            font-size: 14px;
+            color: var(--text-sub);
+        }
+
+        .result-value {
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .return-time {
+            background: #eef2ff;
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            margin-top: 8px;
+        }
+
+        .return-time .time {
+            font-size: 42px;
+            font-weight: 900;
+            color: var(--primary);
+            display: block;
+            line-height: 1;
+        }
+
+        .return-time .date-info {
+            font-size: 14px;
+            color: var(--primary-dark);
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        .legal-footer {
+            margin-top: auto;
+            padding: 24px 8px;
+        }
+
+        .legal-section {
+            margin-bottom: 24px;
+        }
+
+        .legal-section h3 {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-sub);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legal-section p {
+            font-size: 14px;
+            color: var(--text-main);
+            background: #fff;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .clt-quote {
+            border-left: 4px solid var(--primary);
+            font-style: italic;
+        }
+
+        /* Cookie Banner Mobile */
+        .cookie-banner {
+            position: fixed;
+            bottom: 16px;
+            left: 16px;
+            right: 16px;
+            background: #1e293b;
+            color: white;
+            padding: 20px;
+            border-radius: 20px;
+            display: none;
+            flex-direction: column;
+            gap: 16px;
+            z-index: 1000;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .cookie-banner.active {
+            display: flex;
+        }
+
+        .cookie-text {
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .cookie-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            height: 44px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .error-msg {
+            color: var(--danger);
+            font-size: 13px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 16px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="app-header">
+        <h1>⏰ Intervalo 11h</h1>
+        <p>Calculadora CLT & LGPD</p>
+    </header>
+
+    <main class="card">
+        <div class="error-msg" id="errorMsg">⚠️ Horário inválido</div>
+
+        <div class="input-group">
+            <label for="outTime">Horário de término</label>
+            <input type="time" id="outTime" value="22:40">
+        </div>
+
+        <button class="btn btn-primary" onclick="calculate()">
+            Calcular Retorno
+        </button>
+        <button class="btn btn-secondary" onclick="resetApp()">
+            Limpar
+        </button>
+
+        <div class="result-box" id="resultBox">
+            <div class="result-item">
+                <span class="result-label">Pausa realizada:</span>
+                <span class="result-value" id="outVal">--:--</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Descanso CLT:</span>
+                <span class="result-value">11:00h</span>
+            </div>
+            
+            <div class="return-time">
+                <span class="result-label">Você pode voltar às:</span>
+                <span class="time" id="returnVal">--:--</span>
+                <span class="date-info" id="dateInfo">Hoje</span>
+            </div>
+        </div>
+    </main>
+
+    <footer class="legal-footer">
+        <div class="legal-section">
+            <h3>⚖️ Respaldo CLT</h3>
+            <p class="clt-quote">
+                <strong>Art. 66:</strong> Entre 2 jornadas de trabalho haverá um período mínimo de 11 horas consecutivas para descanso.
+            </p>
+        </div>
+
+        <div class="legal-section">
+            <h3>🔒 Privacidade</h3>
+            <p>
+                Ferramenta local (LGPD). Não coletamos dados sensíveis. O uso de armazenamento local serve apenas para suas preferências.
+            </p>
+        </div>
+    </footer>
+
+    <div id="cookieBanner" class="cookie-banner">
+        <div class="cookie-text">
+            Este app usa armazenamento local para funcionar. Ao continuar, você aceita nossa política de privacidade (LGPD).
+        </div>
+        <button class="cookie-btn" onclick="acceptCookies()">Entendido</button>
+    </div>
+
+    <script>
+        function calculate() {
+            const timeInput = document.getElementById('outTime').value;
+            const errorMsg = document.getElementById('errorMsg');
+            const resultBox = document.getElementById('resultBox');
+
+            if (!timeInput) {
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            errorMsg.style.display = 'none';
+            const [h, m] = timeInput.split(':').map(Number);
+            
+            let totalMins = (h * 60 + m) + (11 * 60);
+            const nextDay = totalMins >= (24 * 60);
+            totalMins = totalMins % (24 * 60);
+
+            const hRet = Math.floor(totalMins / 60);
+            const mRet = totalMins % 60;
+
+            const pad = (n) => String(n).padStart(2, '0');
+            
+            document.getElementById('outVal').textContent = `${pad(h)}:${pad(m)}`;
+            document.getElementById('returnVal').textContent = `${pad(hRet)}:${pad(mRet)}`;
+            document.getElementById('dateInfo').textContent = nextDay ? 'No dia seguinte' : 'No mesmo dia';
+            
+            resultBox.style.display = 'block';
+            
+            // Scroll suave para o resultado no mobile
+            resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function resetApp() {
+            document.getElementById('resultBox').style.display = 'none';
+            document.getElementById('outTime').value = '22:40';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function checkCookies() {
+            if (!localStorage.getItem('mobile_cookies_ok')) {
+                document.getElementById('cookieBanner').classList.add('active');
+            }
+        }
+
+        function acceptCookies() {
+            localStorage.setItem('mobile_cookies_ok', 'true');
+            document.getElementById('cookieBanner').classList.remove('active');
+        }
+
+        window.onload = () => {
+            checkCookies();
+            calculate();
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora 11h - Observabilidade</title>
+    <style>
+        :root { --primary: #2c3e50; --bg: #f5f7fa; --text: #34495e; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); display: flex; flex-direction: column; align-items: center; padding: 20px; }
+        .container { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); max-width: 400px; width: 100%; }
+        h1 { font-size: 20px; color: var(--primary); text-align: center; margin-bottom: 20px; }
+        input { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 8px; font-size: 18px; text-align: center; }
+        button { width: 100%; padding: 12px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .btn-calc { background: var(--primary); color: white; margin-bottom: 10px; }
+        .btn-clear { background: #ecf0f1; color: #7f8c8d; }
+        .result { display: none; margin-top: 20px; padding: 15px; background: #f9f9f9; border-radius: 8px; border-left: 4px solid var(--primary); }
+        .error { color: #e74c3c; font-size: 13px; margin-bottom: 10px; display: none; }
+        footer { margin-top: 30px; font-size: 12px; color: #95a5a6; text-align: center; max-width: 400px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>⏰ Calculadora 11h</h1>
+        <div id="error" class="error">⚠️ Horário inválido</div>
+        <input type="time" id="outTime" value="22:40">
+        <button class="btn-calc" onclick="calculate()">Calcular</button>
+        <button class="btn-clear" onclick="clearAll()">Limpar</button>
+
+        <div id="result" class="result">
+            <small>Retorno permitido às:</small><br>
+            <strong id="resVal" style="font-size: 24px;">--:--</strong>
+        </div>
+    </div>
+
+    <footer>
+        <p><strong>CLT Art. 66:</strong> Intervalo mínimo de 11h.<br>Monitoramento de uso ativo (Observabilidade Local).</p>
+    </footer>
+
+    <script>
+        // Sistema de Observabilidade Simples (LocalStorage)
+        const OBS_KEY = 'calc_metrics';
+        
+        function trackMetric(event) {
+            let metrics = JSON.parse(localStorage.getItem(OBS_KEY)) || { clicks: 0, errors: 0, last_use: null };
+            if (event === 'click') metrics.clicks++;
+            if (event === 'error') metrics.errors++;
+            metrics.last_use = new Date().toLocaleString('pt-BR');
+            localStorage.setItem(OBS_KEY, JSON.stringify(metrics));
+        }
+
+        function calculate() {
+            trackMetric('click');
+            const val = document.getElementById('outTime').value;
+            if (!val) {
+                document.getElementById('error').style.display = 'block';
+                trackMetric('error');
+                return;
+            }
+            document.getElementById('error').style.display = 'none';
+            const [h, m] = val.split(':').map(Number);
+            let total = (h * 60 + m) + (11 * 60);
+            total = total % (24 * 60);
+            const hR = Math.floor(total / 60);
+            const mR = total % 60;
+            const pad = (n) => String(n).padStart(2, '0');
+            document.getElementById('resVal').textContent = `${pad(hR)}:${pad(mR)}`;
+            document.getElementById('result').style.display = 'block';
+        }
+
+        function clearAll() {
+            document.getElementById('result').style.display = 'none';
+            document.getElementById('error').style.display = 'none';
+        }
+
+        // Registrar carregamento inicial
+        window.onload = () => {
+            console.log("Observabilidade iniciada.");
+        };
+    </script>
+</body>
+</html>

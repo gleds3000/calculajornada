@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Observabilidade Local</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; padding: 40px 20px; color: #1c1e21; }
+        .dashboard { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        h1 { border-bottom: 2px solid #eee; padding-bottom: 10px; margin-bottom: 30px; font-size: 24px; color: #2c3e50; display: flex; align-items: center; gap: 10px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .stat-card { background: #f8f9fa; padding: 20px; border-radius: 10px; border: 1px solid #e9ecef; text-align: center; }
+        .stat-card h3 { font-size: 14px; color: #6c757d; text-transform: uppercase; margin-bottom: 10px; }
+        .stat-card p { font-size: 32px; font-weight: bold; color: #2c3e50; margin: 0; }
+        .stat-card.error p { color: #e74c3c; }
+        .stat-card.success p { color: #27ae60; }
+        .footer-info { font-size: 13px; color: #95a5a6; border-top: 1px solid #eee; pt: 20px; margin-top: 20px; }
+        .btn-refresh { background: #2c3e50; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-size: 14px; }
+        .btn-refresh:hover { background: #34495e; }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard">
+        <h1>📊 Observabilidade (Local Datadog Style)</h1>
+        
+        <div class="stats-grid">
+            <div class="stat-card success">
+                <h3>Total de Cliques</h3>
+                <p id="totalClicks">0</p>
+            </div>
+            <div class="stat-card error">
+                <h3>Erros Detectados</h3>
+                <p id="totalErrors">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Último Uso</h3>
+                <p id="lastUse" style="font-size: 16px;">N/A</p>
+            </div>
+        </div>
+
+        <button class="btn-refresh" onclick="updateDashboard()">Atualizar Dados</button>
+
+        <div class="footer-info">
+            <p><strong>Como funciona:</strong> Esta página lê os dados salvos no <code>localStorage</code> pela calculadora. Se você usar a calculadora em outra aba do mesmo navegador, os dados aparecerão aqui ao atualizar.</p>
+        </div>
+    </div>
+
+    <script>
+        function updateDashboard() {
+            const metrics = JSON.parse(localStorage.getItem('calc_metrics')) || { clicks: 0, errors: 0, last_use: 'Nunca usado' };
+            
+            document.getElementById('totalClicks').textContent = metrics.clicks;
+            document.getElementById('totalErrors').textContent = metrics.errors;
+            document.getElementById('lastUse').textContent = metrics.last_use || 'N/A';
+        }
+
+        // Atualizar automaticamente ao carregar
+        window.onload = updateDashboard;
+
+        // Escutar mudanças no localStorage (funciona entre abas)
+        window.addEventListener('storage', (event) => {
+            if (event.key === 'calc_metrics') {
+                updateDashboard();
+            }
+        });
+    </script>
+</body>
+</html>
