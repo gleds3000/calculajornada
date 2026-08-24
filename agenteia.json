@@ -1,0 +1,315 @@
+{
+  "version": "31.3.2",
+  "pages": [
+    {
+      "id": "9boEQ5998v15l-N9qgiD",
+      "name": "Funcional",
+      "cells": [
+        {
+          "id": "1",
+          "type": "layer"
+        },
+        {
+          "id": "exY7mMJ59PASDH6SVBSy-1",
+          "type": "node",
+          "parent": "1"
+        },
+        {
+          "id": "exY7mMJ59PASDH6SVBSy-3",
+          "type": "node",
+          "parent": "1"
+        },
+        {
+          "id": "exY7mMJ59PASDH6SVBSy-4",
+          "type": "node",
+          "parent": "1",
+          "label": "LLM"
+        },
+        {
+          "id": "exY7mMJ59PASDH6SVBSy-5",
+          "type": "node",
+          "parent": "1"
+        },
+        {
+          "id": "exY7mMJ59PASDH6SVBSy-6",
+          "type": "edge",
+          "parent": "1"
+        },
+        {
+          "id": "exY7mMJ59PASDH6SVBSy-7",
+          "type": "edge",
+          "parent": "1"
+        },
+        {
+          "id": "exY7mMJ59PASDH6SVBSy-8",
+          "type": "edge",
+          "parent": "1"
+        },
+        {
+          "id": "exY7mMJ59PASDH6SVBSy-9",
+          "type": "edge",
+          "parent": "1"
+        },
+        {
+          "id": "exY7mMJ59PASDH6SVBSy-10",
+          "type": "edge",
+          "parent": "1"
+        },
+        {
+          "id": "exY7mMJ59PASDH6SVBSy-11",
+          "type": "edge",
+          "parent": "1"
+        },
+        {
+          "id": "exY7mMJ59PASDH6SVBSy-12",
+          "type": "node",
+          "parent": "1",
+          "label": "Resultado"
+        },
+        {
+          "id": "exY7mMJ59PASDH6SVBSy-13",
+          "type": "node",
+          "parent": "1",
+          "label": "Prompt entrada"
+        },
+        {
+          "id": "exY7mMJ59PASDH6SVBSy-14",
+          "type": "node",
+          "parent": "1",
+          "label": "Prompt entrada"
+        },
+        {
+          "id": "exY7mMJ59PASDH6SVBSy-15",
+          "type": "node",
+          "parent": "1",
+          "label": "Processado"
+        },
+        {
+          "id": "exY7mMJ59PASDH6SVBSy-16",
+          "type": "node",
+          "parent": "1",
+          "label": "Contexto"
+        },
+        {
+          "id": "exY7mMJ59PASDH6SVBSy-17",
+          "type": "node",
+          "parent": "1",
+          "label": "Busca Semantica"
+        },
+        {
+          "id": "EkXs0bx4QJwgXQpFMkHi-1",
+          "type": "node",
+          "parent": "1",
+          "label": "Framework"
+        },
+        {
+          "id": "EkXs0bx4QJwgXQpFMkHi-2",
+          "type": "node",
+          "parent": "1",
+          "label": "Banco vetorizado"
+        }
+      ]
+    },
+    {
+      "id": "eAwqfKBhZsFyut_NRzNg",
+      "name": "Infra AWS",
+      "cells": [
+        {
+          "id": "jdiKN51XQ35oCYulDydS-1",
+          "type": "layer"
+        },
+        {
+          "id": "jdiKN51XQ35oCYulDydS-2",
+          "type": "node",
+          "parent": "jdiKN51XQ35oCYulDydS-1"
+        },
+        {
+          "id": "jdiKN51XQ35oCYulDydS-3",
+          "type": "node",
+          "parent": "jdiKN51XQ35oCYulDydS-1"
+        },
+        {
+          "id": "jdiKN51XQ35oCYulDydS-4",
+          "type": "node",
+          "parent": "jdiKN51XQ35oCYulDydS-1",
+          "label": "LLM"
+        },
+        {
+          "id": "jdiKN51XQ35oCYulDydS-5",
+          "type": "node",
+          "parent": "jdiKN51XQ35oCYulDydS-1"
+        },
+        {
+          "id": "jdiKN51XQ35oCYulDydS-6",
+          "type": "edge",
+          "parent": "jdiKN51XQ35oCYulDydS-1"
+        },
+        {
+          "id": "jdiKN51XQ35oCYulDydS-7",
+          "type": "edge",
+          "parent": "jdiKN51XQ35oCYulDydS-1"
+        },
+        {
+          "id": "jdiKN51XQ35oCYulDydS-8",
+          "type": "edge",
+          "parent": "jdiKN51XQ35oCYulDydS-1"
+        },
+        {
+          "id": "jdiKN51XQ35oCYulDydS-9",
+          "type": "edge",
+          "parent": "jdiKN51XQ35oCYulDydS-1"
+        },
+        {
+          "id": "jdiKN51XQ35oCYulDydS-10",
+          "type": "edge",
+          "parent": "jdiKN51XQ35oCYulDydS-1"
+        },
+        {
+          "id": "jdiKN51XQ35oCYulDydS-11",
+          "type": "edge",
+          "parent": "jdiKN51XQ35oCYulDydS-1"
+        },
+        {
+          "id": "jdiKN51XQ35oCYulDydS-12",
+          "type": "node",
+          "parent": "jdiKN51XQ35oCYulDydS-1",
+          "label": "Resultado"
+        },
+        {
+          "id": "jdiKN51XQ35oCYulDydS-13",
+          "type": "node",
+          "parent": "jdiKN51XQ35oCYulDydS-1",
+          "label": "Prompt entrada"
+        },
+        {
+          "id": "jdiKN51XQ35oCYulDydS-14",
+          "type": "node",
+          "parent": "jdiKN51XQ35oCYulDydS-1",
+          "label": "Prompt entrada"
+        },
+        {
+          "id": "jdiKN51XQ35oCYulDydS-15",
+          "type": "node",
+          "parent": "jdiKN51XQ35oCYulDydS-1",
+          "label": "Processado"
+        },
+        {
+          "id": "jdiKN51XQ35oCYulDydS-16",
+          "type": "node",
+          "parent": "jdiKN51XQ35oCYulDydS-1",
+          "label": "Contexto"
+        },
+        {
+          "id": "jdiKN51XQ35oCYulDydS-17",
+          "type": "node",
+          "parent": "jdiKN51XQ35oCYulDydS-1",
+          "label": "Busca Semantica"
+        }
+      ]
+    },
+    {
+      "id": "LpanQU8VlVftANJ895m1",
+      "name": "Negocio",
+      "cells": [
+        {
+          "id": "C3p_ZH2UpaikPuur_mda-1",
+          "type": "layer"
+        },
+        {
+          "id": "C3p_ZH2UpaikPuur_mda-2",
+          "type": "node",
+          "parent": "C3p_ZH2UpaikPuur_mda-1"
+        },
+        {
+          "id": "C3p_ZH2UpaikPuur_mda-3",
+          "type": "node",
+          "parent": "C3p_ZH2UpaikPuur_mda-1"
+        },
+        {
+          "id": "C3p_ZH2UpaikPuur_mda-4",
+          "type": "node",
+          "parent": "C3p_ZH2UpaikPuur_mda-1",
+          "label": "LLM"
+        },
+        {
+          "id": "C3p_ZH2UpaikPuur_mda-5",
+          "type": "node",
+          "parent": "C3p_ZH2UpaikPuur_mda-1"
+        },
+        {
+          "id": "C3p_ZH2UpaikPuur_mda-6",
+          "type": "edge",
+          "parent": "C3p_ZH2UpaikPuur_mda-1"
+        },
+        {
+          "id": "C3p_ZH2UpaikPuur_mda-7",
+          "type": "edge",
+          "parent": "C3p_ZH2UpaikPuur_mda-1"
+        },
+        {
+          "id": "C3p_ZH2UpaikPuur_mda-8",
+          "type": "edge",
+          "parent": "C3p_ZH2UpaikPuur_mda-1"
+        },
+        {
+          "id": "C3p_ZH2UpaikPuur_mda-9",
+          "type": "edge",
+          "parent": "C3p_ZH2UpaikPuur_mda-1"
+        },
+        {
+          "id": "C3p_ZH2UpaikPuur_mda-10",
+          "type": "edge",
+          "parent": "C3p_ZH2UpaikPuur_mda-1"
+        },
+        {
+          "id": "C3p_ZH2UpaikPuur_mda-11",
+          "type": "edge",
+          "parent": "C3p_ZH2UpaikPuur_mda-1"
+        },
+        {
+          "id": "C3p_ZH2UpaikPuur_mda-12",
+          "type": "node",
+          "parent": "C3p_ZH2UpaikPuur_mda-1",
+          "label": "Resultado"
+        },
+        {
+          "id": "C3p_ZH2UpaikPuur_mda-13",
+          "type": "node",
+          "parent": "C3p_ZH2UpaikPuur_mda-1",
+          "label": "Prompt entrada"
+        },
+        {
+          "id": "C3p_ZH2UpaikPuur_mda-14",
+          "type": "node",
+          "parent": "C3p_ZH2UpaikPuur_mda-1",
+          "label": "Prompt entrada"
+        },
+        {
+          "id": "C3p_ZH2UpaikPuur_mda-15",
+          "type": "node",
+          "parent": "C3p_ZH2UpaikPuur_mda-1",
+          "label": "Processado"
+        },
+        {
+          "id": "C3p_ZH2UpaikPuur_mda-16",
+          "type": "node",
+          "parent": "C3p_ZH2UpaikPuur_mda-1",
+          "label": "Contexto"
+        },
+        {
+          "id": "C3p_ZH2UpaikPuur_mda-17",
+          "type": "node",
+          "parent": "C3p_ZH2UpaikPuur_mda-1",
+          "label": "Busca Semantica"
+        },
+        {
+          "id": "a1HjffGHrlPx3gaO-M3v-0",
+          "type": "node",
+          "parent": "C3p_ZH2UpaikPuur_mda-1",
+          "label": "Documentos",
+          "html": "Documentos<div><br></div>"
+        }
+      ]
+    }
+  ]
+}
